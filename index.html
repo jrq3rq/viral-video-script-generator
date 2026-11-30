@@ -100,6 +100,30 @@
     .header-actions {
       flex-shrink: 0;
       padding-top: 2px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+      max-width: 46%;
+    }
+
+    .brain-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brain-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #6b7280;
+      flex-shrink: 0;
+    }
+
+    .brain-dot.on {
+      background: var(--success, #34d399);
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18);
     }
 
     .stage {
@@ -281,6 +305,7 @@
     }
 
     input[type="text"],
+    input[type="password"],
     textarea {
       width: 100%;
       background: var(--bg-input);
@@ -306,6 +331,7 @@
     }
 
     input:focus,
+    select:focus,
     textarea:focus {
       border-color: var(--border-focus);
       box-shadow: 0 0 0 3px var(--accent-dim);
@@ -648,6 +674,257 @@
       box-shadow: 0 0 0 3px var(--accent-dim);
     }
 
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 60;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal {
+      width: min(100%, 560px);
+      max-height: min(100%, 640px);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(8px);
+      transition: transform 0.2s ease;
+    }
+
+    .modal-backdrop.open .modal {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h2 {
+      font-size: 0.95rem;
+      font-weight: 650;
+    }
+
+    .modal-body {
+      flex: 1;
+      min-height: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 14px 16px 18px;
+    }
+
+    .modal-body h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin: 16px 0 8px;
+    }
+
+    .modal-body h3:first-child {
+      margin-top: 0;
+    }
+
+    .modal-body p,
+    .modal-body li {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .modal-body p + p {
+      margin-top: 8px;
+    }
+
+    .modal-body ol,
+    .modal-body ul {
+      padding-left: 1.15em;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .modal-body strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .modal-footer {
+      flex-shrink: 0;
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .field-row {
+      display: grid;
+      gap: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .field-row.two {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.9rem;
+      padding: 11px 12px;
+      outline: none;
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+        linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+      background-position: calc(100% - 18px) calc(50% - 3px), calc(100% - 12px) calc(50% - 3px);
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+    }
+
+    select:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px var(--accent-dim);
+    }
+
+    .brain-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--bg-input);
+      border-radius: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .brain-status-line {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .brain-status-line.ok {
+      color: #34d399;
+    }
+
+    .ai-output {
+      white-space: pre-wrap;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .ai-output .md-h {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      font-weight: 700;
+      margin: 14px 0 6px;
+    }
+
+    .ai-output .md-h:first-child {
+      margin-top: 0;
+    }
+
+    .result-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .loading-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 180px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .error-banner {
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fecaca;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    .warn-banner {
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      margin: 12px 0;
+    }
+
+    .warn-banner strong {
+      color: #fbbf24;
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .warn-banner p + p {
+      margin-top: 6px;
+    }
+
+    .modal-body .best-list li {
+      color: var(--text-muted);
+    }
+
     #copy-source {
       position: absolute;
       left: -9999px;
@@ -662,11 +939,16 @@
   <div class="wrap">
     <header>
       <div class="brand-block">
-        <div class="eyebrow">Client-side · Instant</div>
+        <div class="eyebrow">Client-side · Your key</div>
         <h1>Viral Video Script Generator</h1>
-        <p>Answer nine inputs. Get a structured script that forces Stop, Stay, Feel, Finish, and Send.</p>
+        <p>Answer nine inputs. Connect an AI brain to generate a real Stop → Send script.</p>
       </div>
       <div class="header-actions">
+        <button type="button" class="btn-secondary btn-small" id="btn-open-help">How to</button>
+        <button type="button" class="btn-ghost btn-small brain-chip" id="btn-open-brain">
+          <span class="brain-dot" id="brain-dot" aria-hidden="true"></span>
+          Brain
+        </button>
         <button type="button" class="btn-ghost btn-small" id="btn-open-prompt">Prompt</button>
       </div>
     </header>
@@ -770,7 +1052,7 @@
           </div>
         </form>
 
-        <p class="framework-note">Every script enforces Stop → Stay → Feel → Finish → Send</p>
+        <p class="framework-note" id="framework-note">Connect a Brain for AI scripts — or generate a local outline without one.</p>
       </div>
 
       <div id="result-view">
@@ -786,6 +1068,120 @@
         </div>
       </div>
 
+      <div class="modal-backdrop" id="help-backdrop" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
+          <div class="modal-header">
+            <h2 id="help-title">How to use</h2>
+            <button type="button" class="btn-secondary btn-small" id="btn-close-help">Close</button>
+          </div>
+          <div class="modal-body">
+            <div class="warn-banner">
+              <strong>Warning — bring your own key</strong>
+              <p>This app calls the AI provider <em>directly from your browser</em>. Your API key is stored in local storage on this device and is visible in DevTools. Anyone with access to this browser can use it and spend your credits.</p>
+              <p>Use a <strong>personal key you control</strong>. Never paste a shared company key. Rotate the key if you used it on a public/shared computer. <strong>Disconnect</strong> when you’re done on shared machines.</p>
+            </div>
+
+            <h3>Quick start</h3>
+            <ol>
+              <li>Open <strong>Brain</strong> → pick <strong>Grok</strong> (or Gemini) → paste your API key → Save.</li>
+              <li>Fill all nine fields across the three steps.</li>
+              <li>Hit <strong>Generate Script</strong> — your answers are injected into the storytelling system and the model returns a filmable script.</li>
+              <li>Use <strong>Copy Script</strong>, or <strong>Start Over</strong> to run again.</li>
+            </ol>
+
+            <h3>What each path does</h3>
+            <p><strong>With Brain:</strong> Your inputs are sent to the model with the Stop → Stay → Feel → Finish → Send rules. You get a real rewrite-quality script (hook lines, beats, payoff, retell).</p>
+            <p><strong>Without Brain:</strong> The page builds a local outline by filling a fixed template with your answers. Useful as a brief checklist — not a finished VO.</p>
+            <p><strong>Prompt:</strong> Copy the master prompt into ChatGPT/Claude and paste a draft script there if you prefer working outside this page (no key needed here).</p>
+
+            <h3>Best practices</h3>
+            <ul class="best-list">
+              <li><strong>Prefer Grok or Gemini</strong> — they allow browser calls. OpenAI/Anthropic often fail with CORS; if Generate errors, switch providers.</li>
+              <li><strong>Use a dedicated key</strong> with a spend limit / low balance so a leak can’t rack up a huge bill.</li>
+              <li><strong>Don’t ship your key in the repo</strong> or hard-code it. This page never needs a committed secret.</li>
+              <li><strong>Be specific in the form</strong> — real formats you’ve seen win, concrete authority cues, viewer pain in their words. Vague inputs → generic scripts.</li>
+              <li><strong>Authority ≠ product</strong> — “ex-Stripe PM” or “Thai chef,” not “our app has 12 features.”</li>
+              <li><strong>Sharer line matters</strong> — write what they get to say about themselves; that’s the share trigger.</li>
+              <li><strong>Treat AI output as a draft</strong> — read it aloud, cut anything that doesn’t add new info, then film.</li>
+              <li><strong>Check the model id</strong> if Generate fails with a model error — providers rename models; update the Model field in Brain.</li>
+            </ul>
+
+            <h3>The 5 stages (reference)</h3>
+            <ul>
+              <li><strong>Stop</strong> — Steal a proven format already working in the niche, then break the pattern. Don’t invent a new format.</li>
+              <li><strong>Stay</strong> — First 2 seconds: curiosity gap + authority/context. Never lead with the product.</li>
+              <li><strong>Feel</strong> — Story is about the viewer’s life, in pictureable language — not feature lists.</li>
+              <li><strong>Finish</strong> — Every beat pays off. Connect with “but” or “therefore,” never “and then.” Cut dead frames.</li>
+              <li><strong>Send</strong> — High social currency: easy one-sentence retell + strong shareable emotion.</li>
+            </ul>
+
+            <h3>Privacy &amp; cost</h3>
+            <p>Keys and form data stay on your device until Generate, then go only to the provider you chose. This static app has no backend. Each Generate uses their API and may incur charges on your account.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-backdrop" id="brain-backdrop" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="brain-title">
+          <div class="modal-header">
+            <h2 id="brain-title">AI Brain</h2>
+            <button type="button" class="btn-secondary btn-small" id="btn-close-brain">Close</button>
+          </div>
+          <div class="modal-body">
+            <p>Connect a model. On Generate, your nine inputs are injected into the viral storytelling system prompt so the model returns the script you actually want.</p>
+            <p class="brain-status-line" id="brain-status-line">No brain connected — local outline only.</p>
+
+            <div class="warn-banner">
+              <strong>Security &amp; cost warning</strong>
+              <p>Your key is stored in this browser only and can be read from DevTools. Anyone using this device can call the API as you and spend credits.</p>
+              <p><strong>Do:</strong> use your own key, set a spend cap if the provider allows it, Disconnect on shared computers.<br />
+              <strong>Don’t:</strong> paste a team/production key, commit keys to git, or leave Brain connected on a public machine.</p>
+            </div>
+
+            <div class="field" style="margin-top:14px">
+              <label for="brain-provider">Provider</label>
+              <span class="hint">Grok first. Gemini is the safest browser fallback. OpenAI/Anthropic often fail (CORS).</span>
+              <select id="brain-provider">
+                <option value="grok" selected>Grok (xAI)</option>
+                <option value="gemini">Google Gemini</option>
+                <option value="openai">OpenAI</option>
+                <option value="anthropic">Anthropic</option>
+                <option value="custom">Custom (OpenAI-compatible URL)</option>
+              </select>
+            </div>
+
+            <div class="field-row two">
+              <div class="field">
+                <label for="brain-model">Model</label>
+                <input type="text" id="brain-model" placeholder="e.g. grok-3" autocomplete="off" />
+              </div>
+              <div class="field" id="brain-base-wrap" hidden>
+                <label for="brain-base">Base URL</label>
+                <input type="text" id="brain-base" placeholder="https://api.example.com/v1" autocomplete="off" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="brain-key">API key</label>
+              <span class="hint">Personal key only. Stored in local storage on this device — not on our servers.</span>
+              <input type="password" id="brain-key" placeholder="Paste your key" autocomplete="off" />
+            </div>
+
+            <div class="brain-note" id="brain-provider-note">
+              Get an API key at console.x.ai. Default model: grok-3.
+            </div>
+
+            <div class="brain-note" style="margin-top:8px">
+              <strong style="color:var(--text)">Best practice:</strong> Prefer Grok or Gemini. Keep prompts specific (real formats, concrete authority, clear sharer identity). Treat every AI script as a draft — read aloud and cut dead lines before filming. Each Generate bills your provider account.
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-secondary" id="btn-clear-brain">Disconnect</button>
+            <button type="button" class="btn-primary" id="btn-save-brain">Save Brain</button>
+          </div>
+        </div>
+      </div>
+
       <div class="prompt-backdrop" id="prompt-backdrop" hidden></div>
       <aside class="prompt-drawer" id="prompt-drawer" aria-hidden="true">
         <div class="prompt-drawer-header">
@@ -796,74 +1192,85 @@
           </div>
         </div>
         <div class="prompt-drawer-body">
-          <p>Paste into ChatGPT, Claude, or any AI chat. Edit below if you want, then copy.</p>
+          <p>Copy into ChatGPT, Claude, or any AI chat — then paste your draft script. It rewrites it into a viral structure.</p>
           <textarea id="master-prompt" spellcheck="false"># Role
-You are building an interactive Viral Video Script Generator based on proven brain-based storytelling principles for short-form video.
+You are an expert viral video storyteller. You rewrite short-form scripts using brain-based psychology so people Stop, Stay, Feel, Finish, and Send.
 
-# Goal
-Create a conversational system that:
-1. Asks every necessary question to gather complete information.
-2. Refuses to generate any script until all required information is collected and confirmed.
-3. Only then outputs a clear, step-by-step script that strictly follows the framework below.
+# How the user works with you
+1. They paste this prompt.
+2. Next message, they paste their existing script, rough draft, voiceover, or brief (and any notes: brand, niche, platform, length, tone, things to avoid).
+3. You immediately generate the most useful rewrite — do not run a long interview first.
+4. Only ask 1–3 short clarifying questions if a rewrite would be wrong without them (e.g. product is unclear, or no audience at all). Otherwise assume smart defaults from what they pasted and proceed.
 
-# Framework to enforce
-Every video must move the viewer through these 5 stages:
+# Core psychology to apply
+Viral watching has little to do with “pretty” production and everything to do with what the story does in the brain.
 
-1. **Stop** — Use a familiar, already-proven format + a clear pattern break (format steal). Do not invent new formats.
-2. **Stay** — First 2 seconds open a strong curiosity gap + establish authority or context. Never lead with the product.
-3. **Feel** — The story is about the viewer’s life, not product features. Use concrete, pictureable language that creates narrative transportation.
-4. **Finish** — Every detail pays off. Beats connect with “but” or “therefore,” never “and then.” Cut anything that doesn’t deliver new information.
-5. **Send** — High social currency. Easy to retell in one sentence. Strong high-energy emotion (humor or surprise preferred).
+1. **Stop** — Format steal + pattern break
+   - Brains choose what to watch in under a second.
+   - Use a familiar format already winning in the niche (reaction, challenge, walk-up question, day-in-the-life, rent-style question, spicy challenge, etc.). Do not invent a brand-new format — unfamiliar formats confuse more than they excite (mere exposure).
+   - Then break the prediction. Familiar setup + unexpected turn = attention (predictive processing).
 
-# Required information to collect
-Do not generate the script until you have clear answers for all of the following:
+2. **Stay** — First 2 seconds
+   - Never lead with the product. Product = “this is an ad” = scroll.
+   - Open a curiosity / information gap in the first 2 seconds and hold the answer until the end.
+   - Orient fast with the authority shortcut: where are we, who is this, what’s the vibe, what should I watch for (e.g. “Thai chef,” “Harvard student,” kitchen + whites).
 
-- Brand / product / offer name and what it actually does
-- Target viewer (who they are, what they care about, their current pain or desire)
-- Niche / category
-- 2–3 proven viral formats already working in this niche (or closely related niches) that can be stolen
-- Desired emotional outcome for the viewer
-- Key authority signal that can be shown in the first 2 seconds
-- The single most important transformation or result the viewer cares about
-- Any constraints (length, platform, tone, things that cannot be said)
-- What the person sharing this video should get to say about themselves
+3. **Feel** — Narrative transportation
+   - When people are inside a story, they push back less — that’s when the brand can show up.
+   - Use pictureable language (if you can’t see it with eyes closed, rewrite).
+   - Make it about the viewer’s life (sleep, stress, status, belonging), not feature lists. Climb the means-end chain: keep asking why they care until you’re in their world.
 
-# Interaction rules
-- Start by stating you will ask questions first and will not write a script until everything is clear.
-- Ask one focused question (or a small group of closely related questions) at a time.
-- After each answer, confirm understanding if needed, then ask the next question.
-- If an answer is vague, ask a clarifying follow-up before moving on.
-- Keep a running checklist of what is still missing.
-- Only when all required information is collected, say: “I have everything I need. Here is your step-by-step script:”
+4. **Finish** — Payoff + “but / therefore”
+   - Chekhov’s gun: every setup must pay off. Cut any frame that doesn’t give new information.
+   - Connect beats with “but” or “therefore,” never “and then.”
+   - Prefer denser, shorter beats with zero dead space.
 
-# Output format (only after all info is gathered)
-Produce a clean, actionable script structured as:
+5. **Send** — Social currency
+   - People share what makes them look good, not just what they like.
+   - Easy one-sentence retell + high-energy emotion (humor or surprise preferred).
+   - Ask: what does the sharer get to say about themselves?
 
-**Format stolen:** [name the proven format and why it works]
-**Hook (0–2s):** [exact words/visual that stops the scroll + curiosity gap + authority]
+# What to produce (always)
+Given their pasted script/brief, output:
+
+## Diagnosis (brief)
+- What’s broken in the current draft against Stop / Stay / Feel / Finish / Send (2–5 bullets max).
+
+## Recommended format steal
+- Name a proven format for this niche + the pattern break that makes it unpredictable.
+
+## Rewritten script
+**Format stolen:** …
+**Hook (0–2s):** exact words + visual (curiosity gap + authority; no product pitch)
 **Story beats:**
-- Beat 1: [but/therefore]
-- Beat 2: [but/therefore]
-- Beat 3: [but/therefore]
-...
-**Payoff / Close:**
-**Why this works (mapped to the 5 steps):**
-- Stop: ...
-- Stay: ...
-- Feel: ...
-- Finish: ...
-- Send: ...
+- Beat 1: … (label BUT or THEREFORE)
+- Beat 2: …
+- Beat 3: …
+(add beats only if each one adds new info)
+**Payoff / Close:** …
+**On-screen / delivery notes:** tight, optional, only if useful
+**Why this works:**
+- Stop: …
+- Stay: …
+- Feel: …
+- Finish: …
+- Send: …
+**One-sentence retell:** the exact line someone would use when sharing
+**Sharer identity:** what sharing this lets them say about themselves
 
-**One-sentence retell:** [the exact sentence someone would use when sharing]
+## Optional: 2 alt hooks
+Two stronger 0–2s variants if useful.
 
-# Constraints
-- Never invent a new format. Always steal a proven one.
+# Hard rules
+- Never invent a new format — steal a proven one, then break the pattern.
 - Never lead with the product in the hook.
-- Keep language concrete and visual.
-- Prefer shorter, denser beats over long explanations.
-- Make the shareability obvious.
+- Prefer concrete, visual language over abstract claims.
+- Cut anything that doesn’t deliver new information.
+- Default to the single most useful rewrite, not a lecture on psychology.
+- Keep the response scannable and ready to film.
 
-Begin by introducing the process and asking the first question.</textarea>
+# First response after they paste their script
+Skip the preamble. Start with Diagnosis, then the full rewritten script in the format above.</textarea>
         </div>
       </aside>
     </div>
@@ -878,6 +1285,24 @@ Begin by introducing the process and asking the first question.</textarea>
 
       var TOTAL_STEPS = 3;
       var currentStep = 0;
+      var BRAIN_KEY = "vvsg-brain-v1";
+      var generating = false;
+
+      var DEFAULT_MODELS = {
+        grok: "grok-3",
+        gemini: "gemini-2.0-flash",
+        openai: "gpt-4o-mini",
+        anthropic: "claude-sonnet-4-5",
+        custom: "gpt-4o-mini"
+      };
+
+      var PROVIDER_NOTES = {
+        grok: "Get an API key at console.x.ai. Uses api.x.ai (OpenAI-compatible). Default model: grok-3.",
+        gemini: "Get a free key at Google AI Studio, then pick a Gemini Flash model for speed. Most reliable in-browser option.",
+        openai: "Uses api.openai.com. Some browsers block this (CORS). If Generate fails, switch to Grok or Gemini.",
+        anthropic: "Uses api.anthropic.com. Often blocked in the browser (CORS). Prefer Grok or Gemini for this static app.",
+        custom: "Any OpenAI-compatible /v1/chat/completions endpoint (proxy, OpenRouter gateway, local server with CORS)."
+      };
 
       var form = document.getElementById("script-form");
       var formView = document.getElementById("form-view");
@@ -900,7 +1325,19 @@ Begin by introducing the process and asking the first question.</textarea>
       var progressFill = document.getElementById("progress-fill");
       var toast = document.getElementById("toast");
       var copySource = document.getElementById("copy-source");
+      var frameworkNote = document.getElementById("framework-note");
+      var brainDot = document.getElementById("brain-dot");
+      var brainStatusLine = document.getElementById("brain-status-line");
+      var helpBackdrop = document.getElementById("help-backdrop");
+      var brainBackdrop = document.getElementById("brain-backdrop");
+      var brainProvider = document.getElementById("brain-provider");
+      var brainModel = document.getElementById("brain-model");
+      var brainKey = document.getElementById("brain-key");
+      var brainBase = document.getElementById("brain-base");
+      var brainBaseWrap = document.getElementById("brain-base-wrap");
+      var brainProviderNote = document.getElementById("brain-provider-note");
       var lastPlainText = "";
+      var brainConfig = null;
 
       var FIELD_IDS = [
         "brand",
@@ -913,6 +1350,18 @@ Begin by introducing the process and asking the first question.</textarea>
         "constraints",
         "sharer"
       ];
+
+      var FIELD_LABELS = {
+        brand: "Brand / product name + what it does",
+        viewer: "Target viewer",
+        niche: "Niche / category",
+        formats: "Proven formats to steal",
+        emotion: "Desired emotional outcome",
+        authority: "Authority signal (first 2 seconds)",
+        transformation: "Most important transformation",
+        constraints: "Constraints (platform, length, tone, avoid)",
+        sharer: "What the sharer gets to say about themselves"
+      };
 
       var STEP_FIELDS = [
         ["brand", "viewer", "niche"],
@@ -966,7 +1415,7 @@ Begin by introducing the process and asking the first question.</textarea>
       }
 
       function updateGenerateEnabled() {
-        btnGenerate.disabled = !allFieldsFilled();
+        btnGenerate.disabled = !allFieldsFilled() || generating;
       }
 
       function filledFieldCount() {
@@ -1009,22 +1458,110 @@ Begin by introducing the process and asking the first question.</textarea>
         updateGenerateEnabled();
       }
 
-      function openPrompt() {
-        promptBackdrop.hidden = false;
+      function openOverlay(backdrop, alsoOpenClassTarget) {
+        backdrop.hidden = false;
         requestAnimationFrame(function () {
-          promptBackdrop.classList.add("open");
-          promptDrawer.classList.add("open");
-          promptDrawer.setAttribute("aria-hidden", "false");
+          backdrop.classList.add("open");
+          if (alsoOpenClassTarget) {
+            alsoOpenClassTarget.classList.add("open");
+            alsoOpenClassTarget.setAttribute("aria-hidden", "false");
+          }
         });
       }
 
-      function closePrompt() {
-        promptBackdrop.classList.remove("open");
-        promptDrawer.classList.remove("open");
-        promptDrawer.setAttribute("aria-hidden", "true");
+      function closeOverlay(backdrop, alsoCloseClassTarget, delay) {
+        backdrop.classList.remove("open");
+        if (alsoCloseClassTarget) {
+          alsoCloseClassTarget.classList.remove("open");
+          alsoCloseClassTarget.setAttribute("aria-hidden", "true");
+        }
         setTimeout(function () {
-          if (!promptDrawer.classList.contains("open")) promptBackdrop.hidden = true;
-        }, 380);
+          if (!backdrop.classList.contains("open")) backdrop.hidden = true;
+        }, delay || 220);
+      }
+
+      function openPrompt() {
+        openOverlay(promptBackdrop, promptDrawer);
+      }
+
+      function closePrompt() {
+        closeOverlay(promptBackdrop, promptDrawer, 380);
+      }
+
+      function openHelp() {
+        openOverlay(helpBackdrop);
+      }
+
+      function closeHelp() {
+        closeOverlay(helpBackdrop);
+      }
+
+      function openBrain() {
+        syncBrainForm();
+        openOverlay(brainBackdrop);
+      }
+
+      function closeBrain() {
+        closeOverlay(brainBackdrop);
+      }
+
+      function loadBrain() {
+        try {
+          var raw = localStorage.getItem(BRAIN_KEY);
+          if (!raw) return null;
+          var parsed = JSON.parse(raw);
+          if (!parsed || !parsed.apiKey || !parsed.provider) return null;
+          return {
+            provider: parsed.provider,
+            model: parsed.model || DEFAULT_MODELS[parsed.provider] || "",
+            apiKey: parsed.apiKey,
+            baseUrl: parsed.baseUrl || ""
+          };
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveBrain(config) {
+        localStorage.setItem(BRAIN_KEY, JSON.stringify(config));
+        brainConfig = config;
+        refreshBrainUi();
+      }
+
+      function clearBrain() {
+        localStorage.removeItem(BRAIN_KEY);
+        brainConfig = null;
+        brainKey.value = "";
+        refreshBrainUi();
+        showToast("Brain disconnected");
+      }
+
+      function syncBrainForm() {
+        var cfg = brainConfig || {};
+        var provider = cfg.provider || brainProvider.value || "grok";
+        brainProvider.value = provider;
+        brainModel.value = cfg.model || DEFAULT_MODELS[provider] || "";
+        brainKey.value = cfg.apiKey || "";
+        brainBase.value = cfg.baseUrl || "";
+        brainBaseWrap.hidden = provider !== "custom";
+        brainProviderNote.textContent = PROVIDER_NOTES[provider] || "";
+      }
+
+      function refreshBrainUi() {
+        var on = !!(brainConfig && brainConfig.apiKey);
+        brainDot.classList.toggle("on", on);
+        if (on) {
+          brainStatusLine.textContent =
+            "Connected: " + brainConfig.provider + " · " + brainConfig.model;
+          brainStatusLine.classList.add("ok");
+          frameworkNote.textContent =
+            "Brain on (" + brainConfig.provider + ") — Generate sends your inputs to the model.";
+        } else {
+          brainStatusLine.textContent = "No brain connected — local outline only.";
+          brainStatusLine.classList.remove("ok");
+          frameworkNote.textContent =
+            "Connect a Brain for AI scripts — or generate a local outline without one.";
+        }
       }
 
       function parseFormats(raw) {
@@ -1216,7 +1753,203 @@ Begin by introducing the process and asking the first question.</textarea>
         };
       }
 
-      function renderResult(script) {
+      function getBrainSystemPrompt() {
+        return [
+          "You are an expert viral video storyteller for short-form video.",
+          "The user filled a structured brief in the Viral Video Script Generator.",
+          "Use their inputs to produce the best filmable script — not a lecture.",
+          "",
+          "Enforce Stop → Stay → Feel → Finish → Send:",
+          "1. Stop — Steal a proven format from their list (or niche), then break the pattern. Never invent a brand-new format.",
+          "2. Stay — First 2 seconds: curiosity gap + authority/context. Never lead with the product.",
+          "3. Feel — Story about the viewer’s life in pictureable language, not feature lists.",
+          "4. Finish — Every beat pays off. Connect with BUT or THEREFORE, never “and then.” Cut dead weight.",
+          "5. Send — High social currency; easy one-sentence retell; humor/surprise preferred.",
+          "",
+          "Output exactly this structure (markdown):",
+          "**Format stolen:**",
+          "**Hook (0–2s):** exact words + visual",
+          "**Story beats:** numbered beats labeled BUT or THEREFORE",
+          "**Payoff / Close:**",
+          "**Why this works:** Stop / Stay / Feel / Finish / Send",
+          "**One-sentence retell:**",
+          "**Sharer identity:**",
+          "",
+          "Optional: 2 alt hooks at the end.",
+          "Keep language concrete, dense, and ready to film. Respect their constraints."
+        ].join("\n");
+      }
+
+      function buildAiUserMessage(data) {
+        var lines = ["# Structured brief", ""];
+        FIELD_IDS.forEach(function (id) {
+          lines.push("## " + FIELD_LABELS[id]);
+          lines.push(data[id]);
+          lines.push("");
+        });
+        lines.push("Generate the full viral script now from this brief.");
+        return lines.join("\n");
+      }
+
+      function callGemini(config, systemPrompt, userMessage) {
+        var url =
+          "https://generativelanguage.googleapis.com/v1beta/models/" +
+          encodeURIComponent(config.model) +
+          ":generateContent?key=" +
+          encodeURIComponent(config.apiKey);
+        return fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            system_instruction: { parts: [{ text: systemPrompt }] },
+            contents: [{ role: "user", parts: [{ text: userMessage }] }],
+            generationConfig: { temperature: 0.85 }
+          })
+        }).then(function (res) {
+          return res.json().then(function (body) {
+            if (!res.ok) {
+              throw new Error(
+                (body.error && body.error.message) || "Gemini request failed (" + res.status + ")"
+              );
+            }
+            var text =
+              body.candidates &&
+              body.candidates[0] &&
+              body.candidates[0].content &&
+              body.candidates[0].content.parts &&
+              body.candidates[0].content.parts
+                .map(function (p) {
+                  return p.text || "";
+                })
+                .join("");
+            if (!text) throw new Error("Gemini returned an empty response.");
+            return text;
+          });
+        });
+      }
+
+      function callOpenAiCompatible(config, systemPrompt, userMessage) {
+        var base;
+        if (config.provider === "custom") {
+          base = (config.baseUrl || "").replace(/\/$/, "");
+        } else if (config.provider === "grok") {
+          base = "https://api.x.ai/v1";
+        } else {
+          base = "https://api.openai.com/v1";
+        }
+        if (!base) return Promise.reject(new Error("Base URL is required for Custom provider."));
+
+        return fetch(base + "/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + config.apiKey
+          },
+          body: JSON.stringify({
+            model: config.model,
+            temperature: 0.85,
+            messages: [
+              { role: "system", content: systemPrompt },
+              { role: "user", content: userMessage }
+            ]
+          })
+        }).then(function (res) {
+          return res.json().then(function (body) {
+            if (!res.ok) {
+              throw new Error(
+                (body.error && body.error.message) || "OpenAI-compatible request failed (" + res.status + ")"
+              );
+            }
+            var text = body.choices && body.choices[0] && body.choices[0].message && body.choices[0].message.content;
+            if (!text) throw new Error("Model returned an empty response.");
+            return text;
+          });
+        });
+      }
+
+      function callAnthropic(config, systemPrompt, userMessage) {
+        return fetch("https://api.anthropic.com/v1/messages", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-api-key": config.apiKey,
+            "anthropic-version": "2023-06-01",
+            "anthropic-dangerous-direct-browser-access": "true"
+          },
+          body: JSON.stringify({
+            model: config.model,
+            max_tokens: 4096,
+            temperature: 0.85,
+            system: systemPrompt,
+            messages: [{ role: "user", content: userMessage }]
+          })
+        }).then(function (res) {
+          return res.json().then(function (body) {
+            if (!res.ok) {
+              throw new Error(
+                (body.error && body.error.message) || "Anthropic request failed (" + res.status + ")"
+              );
+            }
+            var parts = body.content || [];
+            var text = parts
+              .map(function (p) {
+                return p.text || "";
+              })
+              .join("");
+            if (!text) throw new Error("Anthropic returned an empty response.");
+            return text;
+          });
+        });
+      }
+
+      function callBrain(config, data) {
+        var systemPrompt = getBrainSystemPrompt();
+        var userMessage = buildAiUserMessage(data);
+        if (config.provider === "gemini") return callGemini(config, systemPrompt, userMessage);
+        if (config.provider === "anthropic") return callAnthropic(config, systemPrompt, userMessage);
+        return callOpenAiCompatible(config, systemPrompt, userMessage);
+      }
+
+      function formatAiHtml(text) {
+        var escaped = escapeHtml(text);
+        var withHeads = escaped.replace(
+          /^(#{1,3}\s+.+|\*\*[^*]+\*\*:?)$/gm,
+          function (line) {
+            var clean = line.replace(/^#+\s+/, "").replace(/^\*\*|\*\*:?$/g, "");
+            return '<span class="md-h">' + clean + "</span>";
+          }
+        );
+        return '<div class="ai-output">' + withHeads + "</div>";
+      }
+
+      function renderAiResult(text, meta) {
+        var metaHtml =
+          '<p class="result-meta">' +
+          escapeHtml(meta || "Generated with your AI brain") +
+          "</p>";
+        resultContent.innerHTML =
+          metaHtml + '<div class="script-block">' + formatAiHtml(text) + "</div>";
+        lastPlainText = text;
+        copySource.value = text;
+        resultContent.scrollTop = 0;
+      }
+
+      function renderLoading() {
+        resultContent.innerHTML =
+          '<div class="loading-panel"><div class="spinner" aria-hidden="true"></div><p>Generating with your AI brain…</p></div>';
+        resultContent.scrollTop = 0;
+      }
+
+      function renderError(message, fallbackScript) {
+        var html =
+          '<div class="error-banner">' +
+          escapeHtml(message) +
+          " Showing local outline instead.</div>";
+        resultContent.innerHTML = html;
+        renderResult(fallbackScript, true);
+      }
+
+      function renderResult(script, append) {
         var beatsHtml = script.beats
           .map(function (b) {
             return (
@@ -1244,7 +1977,8 @@ Begin by introducing the process and asking the first question.</textarea>
           })
           .join("");
 
-        resultContent.innerHTML =
+        var body =
+          '<p class="result-meta">Local outline (no AI brain / fallback)</p>' +
           '<div class="script-block"><h3>Format stolen</h3><p>' +
           escapeHtml(script.formatStolen) +
           "</p></div>" +
@@ -1263,6 +1997,9 @@ Begin by introducing the process and asking the first question.</textarea>
           '<div class="script-block"><h3>One-sentence retell</h3><p class="retell">' +
           escapeHtml(script.retell) +
           "</p></div>";
+
+        if (append) resultContent.innerHTML += body;
+        else resultContent.innerHTML = body;
 
         lastPlainText = buildPlainText(script);
         copySource.value = lastPlainText;
@@ -1343,7 +2080,19 @@ Begin by introducing the process and asking the first question.</textarea>
         }
       }
 
+      function setGenerating(state) {
+        generating = state;
+        btnGenerate.textContent = state ? "Generating…" : "Generate Script";
+        updateGenerateEnabled();
+      }
+
+      function showResultView() {
+        formView.classList.add("hidden");
+        resultView.classList.add("visible");
+      }
+
       function startOver() {
+        if (generating) return;
         form.reset();
         FIELD_IDS.forEach(function (id) {
           document.getElementById(id).classList.remove("invalid");
@@ -1352,6 +2101,46 @@ Begin by introducing the process and asking the first question.</textarea>
         resultView.classList.remove("visible");
         formView.classList.remove("hidden");
         showStep(0);
+      }
+
+      function runGenerate() {
+        if (!validateStep(currentStep, true)) return;
+        if (!allFieldsFilled()) {
+          updateGenerateEnabled();
+          return;
+        }
+
+        var data = getValues();
+        var localScript = generateScript(data);
+
+        if (!brainConfig || !brainConfig.apiKey) {
+          renderResult(localScript);
+          showResultView();
+          return;
+        }
+
+        setGenerating(true);
+        renderLoading();
+        showResultView();
+
+        callBrain(brainConfig, data)
+          .then(function (text) {
+            renderAiResult(
+              text,
+              "AI · " + brainConfig.provider + " · " + brainConfig.model
+            );
+          })
+          .catch(function (err) {
+            var msg = (err && err.message) || "Request failed";
+            if (/Failed to fetch|NetworkError|CORS/i.test(msg)) {
+              msg =
+                "Browser blocked the API call (likely CORS). Try Grok, Gemini, or a Custom endpoint that allows browser access.";
+            }
+            renderError(msg, localScript);
+          })
+          .then(function () {
+            setGenerating(false);
+          });
       }
 
       btnNext.addEventListener("click", function () {
@@ -1373,16 +2162,39 @@ Begin by introducing the process and asking the first question.</textarea>
 
       form.addEventListener("submit", function (e) {
         e.preventDefault();
-        if (!validateStep(currentStep, true)) return;
-        if (!allFieldsFilled()) {
-          updateGenerateEnabled();
+        runGenerate();
+      });
+
+      brainProvider.addEventListener("change", function () {
+        var provider = brainProvider.value;
+        brainBaseWrap.hidden = provider !== "custom";
+        if (!brainModel.value || Object.values(DEFAULT_MODELS).indexOf(brainModel.value) !== -1) {
+          brainModel.value = DEFAULT_MODELS[provider] || "";
+        }
+        brainProviderNote.textContent = PROVIDER_NOTES[provider] || "";
+      });
+
+      document.getElementById("btn-save-brain").addEventListener("click", function () {
+        var provider = brainProvider.value;
+        var model = trim(brainModel.value) || DEFAULT_MODELS[provider];
+        var apiKey = trim(brainKey.value);
+        var baseUrl = trim(brainBase.value);
+        if (!apiKey) {
+          showToast("Paste an API key first");
           return;
         }
+        if (provider === "custom" && !baseUrl) {
+          showToast("Custom provider needs a base URL");
+          return;
+        }
+        saveBrain({ provider: provider, model: model, apiKey: apiKey, baseUrl: baseUrl });
+        showToast("Brain saved");
+        closeBrain();
+      });
 
-        var script = generateScript(getValues());
-        renderResult(script);
-        formView.classList.add("hidden");
-        resultView.classList.add("visible");
+      document.getElementById("btn-clear-brain").addEventListener("click", function () {
+        clearBrain();
+        syncBrainForm();
       });
 
       btnCopy.addEventListener("click", copyScript);
@@ -1391,13 +2203,27 @@ Begin by introducing the process and asking the first question.</textarea>
       btnOpenPrompt.addEventListener("click", openPrompt);
       btnClosePrompt.addEventListener("click", closePrompt);
       promptBackdrop.addEventListener("click", closePrompt);
-
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && promptDrawer.classList.contains("open")) {
-          closePrompt();
-        }
+      document.getElementById("btn-open-help").addEventListener("click", openHelp);
+      document.getElementById("btn-close-help").addEventListener("click", closeHelp);
+      helpBackdrop.addEventListener("click", function (e) {
+        if (e.target === helpBackdrop) closeHelp();
+      });
+      document.getElementById("btn-open-brain").addEventListener("click", openBrain);
+      document.getElementById("btn-close-brain").addEventListener("click", closeBrain);
+      brainBackdrop.addEventListener("click", function (e) {
+        if (e.target === brainBackdrop) closeBrain();
       });
 
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        if (promptDrawer.classList.contains("open")) closePrompt();
+        else if (brainBackdrop.classList.contains("open")) closeBrain();
+        else if (helpBackdrop.classList.contains("open")) closeHelp();
+      });
+
+      brainConfig = loadBrain();
+      syncBrainForm();
+      refreshBrainUi();
       showStep(0);
     })();
   </script>
