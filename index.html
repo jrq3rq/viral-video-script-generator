@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Viral Video Script Generator</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --bg-elevated: #171a21;
+      --bg-input: #1c2029;
+      --border: #2a303c;
+      --border-focus: #5eead4;
+      --text: #e8eaed;
+      --text-muted: #9aa3b2;
+      --accent: #2dd4bf;
+      --accent-dim: rgba(45, 212, 191, 0.12);
+      --accent-text: #0f1115;
+      --danger: #f87171;
+      --radius: 12px;
+      --shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --slide: 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: var(--font);
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(45, 212, 191, 0.08), transparent),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      height: 100%;
+      height: 100dvh;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    header .brand-block {
+      min-width: 0;
+    }
+
+    header .eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    header h1 {
+      font-size: clamp(1.15rem, 3.5vw, 1.45rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-top: 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .header-actions {
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .stage {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-card {
+      flex-shrink: 0;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+    }
+
+    .progress-meta strong {
+      color: var(--text);
+    }
+
+    .progress-meta span {
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--bg-input);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #14b8a6, var(--accent));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .step-dots {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .step-dot {
+      flex: 1;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--border);
+      transition: background 0.25s ease;
+    }
+
+    .step-dot.active {
+      background: var(--accent);
+    }
+
+    .step-dot.done {
+      background: rgba(45, 212, 191, 0.45);
+    }
+
+    #form-view,
+    #result-view {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+      transition: transform var(--slide), opacity 0.28s ease;
+    }
+
+    #form-view {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #form-view.hidden {
+      transform: translateX(-28px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #result-view {
+      transform: translateX(40px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #result-view.visible {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .card {
+      flex: 1;
+      min-height: 0;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .carousel {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      width: 100%;
+      transition: transform var(--slide);
+      will-change: transform;
+    }
+
+    .step {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 18px 18px 8px;
+      overscroll-behavior: contain;
+    }
+
+    .step-title {
+      font-size: 1.05rem;
+      font-weight: 650;
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+    }
+
+    .step-desc {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field:last-child {
+      margin-bottom: 4px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .hint {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.9rem;
+      padding: 11px 12px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      resize: vertical;
+    }
+
+    textarea {
+      min-height: 72px;
+      max-height: 160px;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #6b7280;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px var(--accent-dim);
+    }
+
+    input.invalid,
+    textarea.invalid {
+      border-color: var(--danger);
+    }
+
+    .nav {
+      flex-shrink: 0;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px 18px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    button {
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #5eead4;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-input);
+    }
+
+    .btn-ghost {
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(45, 212, 191, 0.2);
+    }
+
+    .btn-small {
+      padding: 8px 12px;
+      font-size: 0.8rem;
+    }
+
+    .nav .spacer {
+      flex: 1;
+    }
+
+    .framework-note {
+      flex-shrink: 0;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding-bottom: 2px;
+    }
+
+    .result-panel {
+      flex: 1;
+      min-height: 0;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .result-header {
+      flex-shrink: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .result-header h2 {
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    #result-content {
+      flex: 1;
+      min-height: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 14px 16px 18px;
+      overscroll-behavior: contain;
+    }
+
+    .script-block {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 14px 12px;
+      margin-bottom: 12px;
+    }
+
+    .script-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .script-block h3 {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .script-block p,
+    .script-block li {
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .script-block ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .beat {
+      padding: 10px 12px;
+      background: var(--bg-elevated);
+      border-radius: 10px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .beat .connector {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .why-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .why-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .why-item {
+      background: var(--bg-elevated);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .why-item strong {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .why-item span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .retell {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #064e3b;
+      color: #a7f3d0;
+      border: 1px solid #059669;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .prompt-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 40;
+      border-radius: var(--radius);
+    }
+
+    .prompt-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .prompt-drawer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(100%, 520px);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(110%);
+      transition: transform var(--slide);
+      z-index: 50;
+      overflow: hidden;
+    }
+
+    .prompt-drawer.open {
+      transform: translateX(0);
+    }
+
+    .prompt-drawer-header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .prompt-drawer-header h2 {
+      font-size: 0.95rem;
+      font-weight: 650;
+    }
+
+    .prompt-drawer-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .prompt-drawer-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 16px 16px;
+      gap: 10px;
+    }
+
+    .prompt-drawer-body > p {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+
+    #master-prompt {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      line-height: 1.55;
+      padding: 12px;
+      resize: none;
+      outline: none;
+      white-space: pre-wrap;
+      overflow-y: auto;
+    }
+
+    #master-prompt:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px var(--accent-dim);
+    }
+
+    #copy-source {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand-block">
+        <div class="eyebrow">Client-side · Instant</div>
+        <h1>Viral Video Script Generator</h1>
+        <p>Answer nine inputs. Get a structured script that forces Stop, Stay, Feel, Finish, and Send.</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-ghost btn-small" id="btn-open-prompt">Prompt</button>
+      </div>
+    </header>
+
+    <div class="stage" id="stage">
+      <div id="form-view">
+        <div class="progress-card">
+          <div class="progress-meta">
+            <strong id="step-label">Step 1 of 3</strong>
+            <span id="pct-label">0% complete</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="step-dots" aria-hidden="true">
+            <div class="step-dot active" data-dot="0"></div>
+            <div class="step-dot" data-dot="1"></div>
+            <div class="step-dot" data-dot="2"></div>
+          </div>
+        </div>
+
+        <form id="script-form" class="card" novalidate>
+          <div class="carousel" aria-live="polite">
+            <div class="carousel-track" id="carousel-track">
+              <section class="step" data-step="0" aria-labelledby="s1-title">
+                <h2 class="step-title" id="s1-title">Product &amp; audience</h2>
+                <p class="step-desc">Who you are talking to, and what you’re offering — without pitching yet.</p>
+
+                <div class="field">
+                  <label for="brand">Brand / product name + what it does</label>
+                  <span class="hint">Name + one plain-English sentence of what it does.</span>
+                  <textarea id="brand" name="brand" required placeholder="e.g. Noon — a 10-minute guided reset that lowers stress before meetings"></textarea>
+                </div>
+
+                <div class="field">
+                  <label for="viewer">Target viewer</label>
+                  <span class="hint">Who they are + their main pain or desire.</span>
+                  <textarea id="viewer" name="viewer" required placeholder="e.g. Mid-level managers who feel fried by noon and want to show up sharp without looking ‘woo’"></textarea>
+                </div>
+
+                <div class="field">
+                  <label for="niche">Niche / category</label>
+                  <span class="hint">The content lane this video lives in.</span>
+                  <input type="text" id="niche" name="niche" required placeholder="e.g. Workplace wellness / productivity for professionals" />
+                </div>
+              </section>
+
+              <section class="step" data-step="1" aria-labelledby="s2-title">
+                <h2 class="step-title" id="s2-title">Format, emotion &amp; authority</h2>
+                <p class="step-desc">Steal a working pattern, then break it. Open with status — never the product.</p>
+
+                <div class="field">
+                  <label for="formats">2–3 proven formats already working in this niche</label>
+                  <span class="hint">List formats to steal (one per line or comma-separated).</span>
+                  <textarea id="formats" name="formats" required placeholder="e.g. POV day-in-the-life&#10;Before/after desk setup&#10;‘Things I wish I knew at 25’ list"></textarea>
+                </div>
+
+                <div class="field">
+                  <label for="emotion">Desired emotional outcome</label>
+                  <span class="hint">How should the viewer feel when the video ends?</span>
+                  <input type="text" id="emotion" name="emotion" required placeholder="e.g. Relieved, seen, and quietly confident" />
+                </div>
+
+                <div class="field">
+                  <label for="authority">Authority signal for the first 2 seconds</label>
+                  <span class="hint">Proof, credential, result, or status cue — not a product claim.</span>
+                  <textarea id="authority" name="authority" required placeholder="e.g. Led wellness programs for 3 Fortune 500 teams"></textarea>
+                </div>
+
+                <div class="field">
+                  <label for="transformation">Most important transformation the viewer cares about</label>
+                  <span class="hint">The life change they want — framed in their words.</span>
+                  <textarea id="transformation" name="transformation" required placeholder="e.g. Stop crashing mid-afternoon so they can finish strong without caffeine panic"></textarea>
+                </div>
+              </section>
+
+              <section class="step" data-step="2" aria-labelledby="s3-title">
+                <h2 class="step-title" id="s3-title">Constraints &amp; shareability</h2>
+                <p class="step-desc">Platform rules and the one-liner someone wants to say when they share this.</p>
+
+                <div class="field">
+                  <label for="constraints">Constraints</label>
+                  <span class="hint">Platform, length, tone, and things to avoid.</span>
+                  <textarea id="constraints" name="constraints" required placeholder="e.g. TikTok / Reels, 30–45s, calm and sharp, avoid medical claims and soft-spoken ASMR vibes"></textarea>
+                </div>
+
+                <div class="field">
+                  <label for="sharer">What the sharer should get to say about themselves</label>
+                  <span class="hint">The social-currency line — who they look like for sending this.</span>
+                  <textarea id="sharer" name="sharer" required placeholder="e.g. ‘I’m the person who actually protects my energy at work’"></textarea>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="nav">
+            <button type="button" class="btn-secondary" id="btn-back" hidden>Back</button>
+            <div class="spacer"></div>
+            <button type="button" class="btn-primary" id="btn-next">Continue</button>
+            <button type="submit" class="btn-primary" id="btn-generate" hidden disabled>Generate Script</button>
+          </div>
+        </form>
+
+        <p class="framework-note">Every script enforces Stop → Stay → Feel → Finish → Send</p>
+      </div>
+
+      <div id="result-view">
+        <div class="result-panel">
+          <div class="result-header">
+            <h2>Your viral script</h2>
+            <div class="result-actions">
+              <button type="button" class="btn-ghost btn-small" id="btn-copy">Copy Script</button>
+              <button type="button" class="btn-secondary btn-small" id="btn-restart">Start Over</button>
+            </div>
+          </div>
+          <div id="result-content"></div>
+        </div>
+      </div>
+
+      <div class="prompt-backdrop" id="prompt-backdrop" hidden></div>
+      <aside class="prompt-drawer" id="prompt-drawer" aria-hidden="true">
+        <div class="prompt-drawer-header">
+          <h2>Master prompt</h2>
+          <div class="prompt-drawer-actions">
+            <button type="button" class="btn-ghost btn-small" id="btn-copy-prompt">Copy</button>
+            <button type="button" class="btn-secondary btn-small" id="btn-close-prompt">Close</button>
+          </div>
+        </div>
+        <div class="prompt-drawer-body">
+          <p>Paste into ChatGPT, Claude, or any AI chat. Edit below if you want, then copy.</p>
+          <textarea id="master-prompt" spellcheck="false"># Role
+You are building an interactive Viral Video Script Generator based on proven brain-based storytelling principles for short-form video.
+
+# Goal
+Create a conversational system that:
+1. Asks every necessary question to gather complete information.
+2. Refuses to generate any script until all required information is collected and confirmed.
+3. Only then outputs a clear, step-by-step script that strictly follows the framework below.
+
+# Framework to enforce
+Every video must move the viewer through these 5 stages:
+
+1. **Stop** — Use a familiar, already-proven format + a clear pattern break (format steal). Do not invent new formats.
+2. **Stay** — First 2 seconds open a strong curiosity gap + establish authority or context. Never lead with the product.
+3. **Feel** — The story is about the viewer’s life, not product features. Use concrete, pictureable language that creates narrative transportation.
+4. **Finish** — Every detail pays off. Beats connect with “but” or “therefore,” never “and then.” Cut anything that doesn’t deliver new information.
+5. **Send** — High social currency. Easy to retell in one sentence. Strong high-energy emotion (humor or surprise preferred).
+
+# Required information to collect
+Do not generate the script until you have clear answers for all of the following:
+
+- Brand / product / offer name and what it actually does
+- Target viewer (who they are, what they care about, their current pain or desire)
+- Niche / category
+- 2–3 proven viral formats already working in this niche (or closely related niches) that can be stolen
+- Desired emotional outcome for the viewer
+- Key authority signal that can be shown in the first 2 seconds
+- The single most important transformation or result the viewer cares about
+- Any constraints (length, platform, tone, things that cannot be said)
+- What the person sharing this video should get to say about themselves
+
+# Interaction rules
+- Start by stating you will ask questions first and will not write a script until everything is clear.
+- Ask one focused question (or a small group of closely related questions) at a time.
+- After each answer, confirm understanding if needed, then ask the next question.
+- If an answer is vague, ask a clarifying follow-up before moving on.
+- Keep a running checklist of what is still missing.
+- Only when all required information is collected, say: “I have everything I need. Here is your step-by-step script:”
+
+# Output format (only after all info is gathered)
+Produce a clean, actionable script structured as:
+
+**Format stolen:** [name the proven format and why it works]
+**Hook (0–2s):** [exact words/visual that stops the scroll + curiosity gap + authority]
+**Story beats:**
+- Beat 1: [but/therefore]
+- Beat 2: [but/therefore]
+- Beat 3: [but/therefore]
+...
+**Payoff / Close:**
+**Why this works (mapped to the 5 steps):**
+- Stop: ...
+- Stay: ...
+- Feel: ...
+- Finish: ...
+- Send: ...
+
+**One-sentence retell:** [the exact sentence someone would use when sharing]
+
+# Constraints
+- Never invent a new format. Always steal a proven one.
+- Never lead with the product in the hook.
+- Keep language concrete and visual.
+- Prefer shorter, denser beats over long explanations.
+- Make the shareability obvious.
+
+Begin by introducing the process and asking the first question.</textarea>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
+  <textarea id="copy-source" aria-hidden="true" tabindex="-1"></textarea>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var TOTAL_STEPS = 3;
+      var currentStep = 0;
+
+      var form = document.getElementById("script-form");
+      var formView = document.getElementById("form-view");
+      var resultView = document.getElementById("result-view");
+      var resultContent = document.getElementById("result-content");
+      var carouselTrack = document.getElementById("carousel-track");
+      var btnBack = document.getElementById("btn-back");
+      var btnNext = document.getElementById("btn-next");
+      var btnGenerate = document.getElementById("btn-generate");
+      var btnCopy = document.getElementById("btn-copy");
+      var btnCopyPrompt = document.getElementById("btn-copy-prompt");
+      var btnOpenPrompt = document.getElementById("btn-open-prompt");
+      var btnClosePrompt = document.getElementById("btn-close-prompt");
+      var promptDrawer = document.getElementById("prompt-drawer");
+      var promptBackdrop = document.getElementById("prompt-backdrop");
+      var masterPrompt = document.getElementById("master-prompt");
+      var btnRestart = document.getElementById("btn-restart");
+      var stepLabel = document.getElementById("step-label");
+      var pctLabel = document.getElementById("pct-label");
+      var progressFill = document.getElementById("progress-fill");
+      var toast = document.getElementById("toast");
+      var copySource = document.getElementById("copy-source");
+      var lastPlainText = "";
+
+      var FIELD_IDS = [
+        "brand",
+        "viewer",
+        "niche",
+        "formats",
+        "emotion",
+        "authority",
+        "transformation",
+        "constraints",
+        "sharer"
+      ];
+
+      var STEP_FIELDS = [
+        ["brand", "viewer", "niche"],
+        ["formats", "emotion", "authority", "transformation"],
+        ["constraints", "sharer"]
+      ];
+
+      function trim(v) {
+        return (v || "").trim();
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function getValues() {
+        var data = {};
+        FIELD_IDS.forEach(function (id) {
+          data[id] = trim(document.getElementById(id).value);
+        });
+        return data;
+      }
+
+      function allFieldsFilled() {
+        var data = getValues();
+        return FIELD_IDS.every(function (id) {
+          return data[id].length > 0;
+        });
+      }
+
+      function validateStep(stepIndex, markInvalid) {
+        var ok = true;
+        STEP_FIELDS[stepIndex].forEach(function (id) {
+          var el = document.getElementById(id);
+          var filled = trim(el.value).length > 0;
+          if (markInvalid) {
+            if (filled) el.classList.remove("invalid");
+            else {
+              el.classList.add("invalid");
+              ok = false;
+            }
+          } else if (!filled) {
+            ok = false;
+          }
+        });
+        return ok;
+      }
+
+      function updateGenerateEnabled() {
+        btnGenerate.disabled = !allFieldsFilled();
+      }
+
+      function filledFieldCount() {
+        var data = getValues();
+        return FIELD_IDS.filter(function (id) {
+          return data[id].length > 0;
+        }).length;
+      }
+
+      function updateProgress() {
+        var filled = filledFieldCount();
+        var pct = Math.round((filled / FIELD_IDS.length) * 100);
+        stepLabel.textContent = "Step " + (currentStep + 1) + " of " + TOTAL_STEPS;
+        pctLabel.textContent = pct + "% complete";
+        progressFill.style.width = pct + "%";
+
+        document.querySelectorAll(".step-dot").forEach(function (dot) {
+          var i = Number(dot.getAttribute("data-dot"));
+          dot.classList.remove("active", "done");
+          if (i === currentStep) dot.classList.add("active");
+          else if (i < currentStep) dot.classList.add("done");
+        });
+      }
+
+      function showStep(index) {
+        currentStep = index;
+        carouselTrack.style.transform = "translateX(-" + currentStep * 100 + "%)";
+
+        var steps = document.querySelectorAll(".step");
+        steps.forEach(function (section, i) {
+          var active = i === currentStep;
+          section.setAttribute("aria-hidden", active ? "false" : "true");
+          if (active) section.scrollTop = 0;
+        });
+
+        btnBack.hidden = currentStep === 0;
+        btnNext.hidden = currentStep === TOTAL_STEPS - 1;
+        btnGenerate.hidden = currentStep !== TOTAL_STEPS - 1;
+        updateProgress();
+        updateGenerateEnabled();
+      }
+
+      function openPrompt() {
+        promptBackdrop.hidden = false;
+        requestAnimationFrame(function () {
+          promptBackdrop.classList.add("open");
+          promptDrawer.classList.add("open");
+          promptDrawer.setAttribute("aria-hidden", "false");
+        });
+      }
+
+      function closePrompt() {
+        promptBackdrop.classList.remove("open");
+        promptDrawer.classList.remove("open");
+        promptDrawer.setAttribute("aria-hidden", "true");
+        setTimeout(function () {
+          if (!promptDrawer.classList.contains("open")) promptBackdrop.hidden = true;
+        }, 380);
+      }
+
+      function parseFormats(raw) {
+        var parts = raw
+          .split(/[\n,]+/)
+          .map(function (s) {
+            return s.trim();
+          })
+          .filter(Boolean);
+        if (parts.length === 0) return ["a pattern-interrupt hook already working in the niche"];
+        return parts;
+      }
+
+      function pickFormat(formats) {
+        return formats[0];
+      }
+
+      function pickSecondary(formats) {
+        return formats.length > 1 ? formats[1] : formats[0];
+      }
+
+      function splitBrand(brand) {
+        var parts = brand.split(/\s+[—–\-:]\s+/);
+        if (parts.length >= 2) {
+          return { name: parts[0].trim(), does: parts.slice(1).join(" — ").trim() };
+        }
+        var firstSentence = brand.match(/^(.+?[.!?])\s+(.+)$/);
+        if (firstSentence) {
+          return { name: firstSentence[1].trim(), does: firstSentence[2].trim() };
+        }
+        return { name: brand, does: brand };
+      }
+
+      function firstPhrase(text, maxWords) {
+        var words = text.replace(/\s+/g, " ").trim().split(" ");
+        if (words.length <= maxWords) return text.trim();
+        return words.slice(0, maxWords).join(" ");
+      }
+
+      function generateScript(data) {
+        var formats = parseFormats(data.formats);
+        var stolen = pickFormat(formats);
+        var twistSource = pickSecondary(formats);
+        var brand = splitBrand(data.brand);
+        var viewerShort = firstPhrase(data.viewer, 14);
+        var transformShort = firstPhrase(data.transformation, 16);
+
+        var formatStolen =
+          "Steal: “" +
+          stolen +
+          "”. Pattern break: open like “" +
+          twistSource +
+          "”, then refuse the expected product pitch and land on the viewer’s life instead.";
+
+        var hook =
+          "0–2s (Stay): Lead with authority — “" +
+          data.authority +
+          "” — then open a curiosity gap about " +
+          transformShort +
+          ". Do not name " +
+          brand.name +
+          " yet. Speak to " +
+          viewerShort +
+          ".";
+
+        var beats = [
+          {
+            connector: "Setup",
+            text:
+              "Show the viewer’s current loop: " +
+              data.viewer +
+              ". Make it feel specific to " +
+              data.niche +
+              " — their life, not your feature list."
+          },
+          {
+            connector: "But",
+            text:
+              "But the usual advice in " +
+              data.niche +
+              " keeps them stuck chasing the wrong fix — so the real tension isn’t the product, it’s the gap between who they are and " +
+              data.transformation +
+              "."
+          },
+          {
+            connector: "Therefore",
+            text:
+              "Therefore they need a different move: " +
+              brand.does +
+              " — introduced only after the story has earned it, as the bridge to " +
+              data.transformation +
+              "."
+          },
+          {
+            connector: "But",
+            text:
+              "But if they ignore this, they stay in the same painful pattern described for " +
+              viewerShort +
+              " — and the emotional cost is the opposite of feeling " +
+              data.emotion +
+              "."
+          },
+          {
+            connector: "Therefore",
+            text:
+              "Therefore the finish must pay off every beat: they see themselves transformed (" +
+              data.transformation +
+              "), feel " +
+              data.emotion +
+              ", and " +
+              brand.name +
+              " is the quiet proof — not the hero of the first line. Respect constraints: " +
+              data.constraints +
+              "."
+          }
+        ];
+
+        var payoff =
+          "Close on the transformation (“" +
+          data.transformation +
+          "”) so the viewer feels " +
+          data.emotion +
+          ". Soft-land " +
+          brand.name +
+          " as the practical next step — never as the opening hook. Keep tone and limits: " +
+          data.constraints +
+          ".";
+
+        var why = [
+          {
+            step: "1. Stop",
+            detail:
+              "Hijacks “" +
+              stolen +
+              "” then breaks the expected pitch so the scroll stops."
+          },
+          {
+            step: "2. Stay",
+            detail:
+              "First 2 seconds = curiosity gap + “" +
+              data.authority +
+              "”. Product stays off-screen."
+          },
+          {
+            step: "3. Feel",
+            detail:
+              "Story centers " +
+              viewerShort +
+              " and their desire to " +
+              transformShort +
+              " — not feature dumps."
+          },
+          {
+            step: "4. Finish",
+            detail:
+              "Each beat links with but / therefore so tension resolves cleanly into " +
+              data.emotion +
+              "."
+          },
+          {
+            step: "5. Send",
+            detail:
+              "Sharers get high social currency: " +
+              data.sharer +
+              " — easy to retell in one sentence."
+          }
+        ];
+
+        var retell =
+          "“If you care about " +
+          transformShort +
+          ", this " +
+          data.niche +
+          " tip (backed by " +
+          firstPhrase(data.authority, 10) +
+          ") is why I feel " +
+          data.emotion.toLowerCase() +
+          " — and why I’m the kind of person who says: " +
+          data.sharer.replace(/^['"]|['"]$/g, "") +
+          ".”";
+
+        return {
+          formatStolen: formatStolen,
+          hook: hook,
+          beats: beats,
+          payoff: payoff,
+          why: why,
+          retell: retell
+        };
+      }
+
+      function renderResult(script) {
+        var beatsHtml = script.beats
+          .map(function (b) {
+            return (
+              '<li class="beat">' +
+              '<div class="connector">' +
+              escapeHtml(b.connector) +
+              "</div>" +
+              "<p>" +
+              escapeHtml(b.text) +
+              "</p>" +
+              "</li>"
+            );
+          })
+          .join("");
+
+        var whyHtml = script.why
+          .map(function (w) {
+            return (
+              '<div class="why-item"><strong>' +
+              escapeHtml(w.step) +
+              "</strong><span>" +
+              escapeHtml(w.detail) +
+              "</span></div>"
+            );
+          })
+          .join("");
+
+        resultContent.innerHTML =
+          '<div class="script-block"><h3>Format stolen</h3><p>' +
+          escapeHtml(script.formatStolen) +
+          "</p></div>" +
+          '<div class="script-block"><h3>Hook (0–2s)</h3><p>' +
+          escapeHtml(script.hook) +
+          "</p></div>" +
+          '<div class="script-block"><h3>Story beats</h3><ul>' +
+          beatsHtml +
+          "</ul></div>" +
+          '<div class="script-block"><h3>Payoff</h3><p>' +
+          escapeHtml(script.payoff) +
+          "</p></div>" +
+          '<div class="script-block"><h3>Why it works</h3><div class="why-grid">' +
+          whyHtml +
+          "</div></div>" +
+          '<div class="script-block"><h3>One-sentence retell</h3><p class="retell">' +
+          escapeHtml(script.retell) +
+          "</p></div>";
+
+        lastPlainText = buildPlainText(script);
+        copySource.value = lastPlainText;
+        resultContent.scrollTop = 0;
+      }
+
+      function buildPlainText(script) {
+        var lines = [];
+        lines.push("VIRAL VIDEO SCRIPT");
+        lines.push("==================");
+        lines.push("");
+        lines.push("FORMAT STOLEN");
+        lines.push(script.formatStolen);
+        lines.push("");
+        lines.push("HOOK (0–2s)");
+        lines.push(script.hook);
+        lines.push("");
+        lines.push("STORY BEATS");
+        script.beats.forEach(function (b, i) {
+          lines.push((i + 1) + ". [" + b.connector + "] " + b.text);
+        });
+        lines.push("");
+        lines.push("PAYOFF");
+        lines.push(script.payoff);
+        lines.push("");
+        lines.push("WHY IT WORKS");
+        script.why.forEach(function (w) {
+          lines.push(w.step + " — " + w.detail);
+        });
+        lines.push("");
+        lines.push("ONE-SENTENCE RETELL");
+        lines.push(script.retell);
+        return lines.join("\n");
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        setTimeout(function () {
+          toast.classList.remove("show");
+        }, 1800);
+      }
+
+      function copyText(text, successMessage) {
+        if (!text) return;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            function () {
+              showToast(successMessage || "Copied to clipboard");
+            },
+            function () {
+              fallbackCopy(text, successMessage);
+            }
+          );
+        } else {
+          fallbackCopy(text, successMessage);
+        }
+      }
+
+      function copyScript() {
+        copyText(lastPlainText || copySource.value, "Copied to clipboard");
+      }
+
+      function copyPrompt() {
+        copyText(masterPrompt.value, "Prompt copied");
+      }
+
+      function fallbackCopy(text, successMessage) {
+        copySource.value = text;
+        copySource.focus();
+        copySource.select();
+        try {
+          document.execCommand("copy");
+          showToast(successMessage || "Copied to clipboard");
+        } catch (e) {
+          showToast("Copy failed — select text manually");
+        }
+      }
+
+      function startOver() {
+        form.reset();
+        FIELD_IDS.forEach(function (id) {
+          document.getElementById(id).classList.remove("invalid");
+        });
+        lastPlainText = "";
+        resultView.classList.remove("visible");
+        formView.classList.remove("hidden");
+        showStep(0);
+      }
+
+      btnNext.addEventListener("click", function () {
+        if (!validateStep(currentStep, true)) return;
+        if (currentStep < TOTAL_STEPS - 1) showStep(currentStep + 1);
+      });
+
+      btnBack.addEventListener("click", function () {
+        if (currentStep > 0) showStep(currentStep - 1);
+      });
+
+      form.addEventListener("input", function (e) {
+        if (e.target && e.target.id && FIELD_IDS.indexOf(e.target.id) !== -1) {
+          if (trim(e.target.value).length > 0) e.target.classList.remove("invalid");
+          updateGenerateEnabled();
+          updateProgress();
+        }
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!validateStep(currentStep, true)) return;
+        if (!allFieldsFilled()) {
+          updateGenerateEnabled();
+          return;
+        }
+
+        var script = generateScript(getValues());
+        renderResult(script);
+        formView.classList.add("hidden");
+        resultView.classList.add("visible");
+      });
+
+      btnCopy.addEventListener("click", copyScript);
+      btnCopyPrompt.addEventListener("click", copyPrompt);
+      btnRestart.addEventListener("click", startOver);
+      btnOpenPrompt.addEventListener("click", openPrompt);
+      btnClosePrompt.addEventListener("click", closePrompt);
+      promptBackdrop.addEventListener("click", closePrompt);
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && promptDrawer.classList.contains("open")) {
+          closePrompt();
+        }
+      });
+
+      showStep(0);
+    })();
+  </script>
+</body>
+</html>
